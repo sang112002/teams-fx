@@ -146,7 +146,24 @@
       padding: 18px 22px;
       box-shadow: 0 12px 32px rgba(0, 0, 0, 0.42);
     }
+    .santa-photo {
+      position: fixed;
+      left: clamp(8px, 3vw, 36px);
+      bottom: clamp(8px, 3vh, 28px);
+      width: min(170px, 28vw);
+      max-height: 36vh;
+      object-fit: contain;
+      z-index: 2;
+      pointer-events: none;
+      filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.5));
+    }
 
+    @media (max-width: 600px) {
+      .santa-photo {
+        width: min(115px, 26vw);
+        opacity: 0.92;
+      }
+    }
     h1 {
       font-size: clamp(21px, 4.2vw, 29px);
       color: #ffd700;
@@ -203,7 +220,7 @@
       <div class="audio-hint" id="audioHint"></div>
     </div>
   </main>
-
+<img class="santa-photo" src="./santa.png" alt="Ông già Noel" />
   <script>
     // 1. Phủ thêm các điểm đèn hồng tím + tia sáng lấp lánh bám theo dây đèn trên ảnh tree.png
     const sparklesOverlay = document.getElementById('sparklesOverlay');
