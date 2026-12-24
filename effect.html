@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Surprise FX</title>
+  <style>
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: radial-gradient(circle at center, #1e293b 0%, #070b12 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: system-ui, -apple-system, sans-serif;
+    }
+
+    canvas {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    .stage {
+      position: relative;
+      z-index: 2;
+      max-width: 90vw;
+      max-height: 90vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .burst-img {
+      max-width: 88vw;
+      max-height: 82vh;
+      border-radius: 16px;
+      transform: scale(0.08);
+      opacity: 0;
+      transition: transform 0.65s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.4s ease;
+      box-shadow: 0 0 80px rgba(255, 255, 255, 0.28);
+      background: #0f172a;
+    }
+
+    .burst-img.show {
+      transform: scale(1);
+      opacity: 1;
+    }
+
+    .hint {
+      color: rgba(255, 255, 255, 0.75);
+      font-size: 13px;
+      user-select: none;
+    }
+
+    .close-btn {
+      position: fixed;
+      top: 16px;
+      right: 18px;
+      z-index: 3;
+      width: 40px;
+      height: 40px;
+      border: 0;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.75);
+      color: #fff;
+      font-size: 22px;
+      cursor: pointer;
+    }
+
+    .close-btn:hover {
+      background: rgba(255, 255, 255, 0.2);
+    }
+  </style>
+</head>
+<body>
+  <button class="close-btn" id="closeBtn" title="Đóng">×</button>
+  <canvas id="fx"></canvas>
+
+  <div class="stage">
+    <img id="gif" class="burst-img" alt="Animated surprise" />
+    <div class="hint" id="hint">Nhấn ra nền trống hoặc nút × để đóng</div>
+  </div>
+
+  <script>
+    const FALLBACK_GIFS = [
+      "https://media.giphy.com/media/26tOZ42Mg6pbTUPHW/giphy.gif",
+      "https://media.giphy.com/media/l0MYt5jPR6QX5pnqM/giphy.gif"
+    ];
+
+    function getSafeImageUrl() {
+      const params = new URLSearchParams(window.location.search);
+      const raw = params.get("img");
+      if (!raw) {
+        return FALLBACK_GIFS[Math.floor(Math.random() * FALLBACK_GIFS.length)];
+      }
+      try {
+        const parsed = new URL(raw);
+        if (parsed.protocol === "https:" || parsed.protocol === "http:") {
+          return parsed.href;
+        }
+      } catch (_) {}
+      return FALLBACK_GIFS[0];
+    }
+
+    const img = document.getElementById("gif");
+    const hint = document.getElementById("hint");
+    img.src = getSafeImageUrl();
+
+    img.addEventListener("load", () => {
+      requestAnimationFrame(() => img.classList.add("show"));
+    });
+
+    img.addEventListener("error", () => {
+      hint.textContent = "Không tải được ảnh GIF (kiểm tra link HTTPS hoặc CORS/proxy).";
+      img.classList.add("show");
+    });
+
+    // Hiệu ứng hạt tỏa từ tâm ra màn hình
+    const canvas = document.getElementById("fx");
+    const ctx = canvas.getContext("2d");
+
+    function resize() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    resize();
+    window.addEventListener("resize", resize);
+
+    const cx = canvas.width / 2;
+    const cy = canvas.height / 2;
+    const particles = Array.from({ length: 160 }, (_, i) => {
+      const angle = (Math.PI * 2 * i) / 160 + (Math.random() - 0.5) * 0.15;
+      const speed = 3.5 + Math.random() * 10;
+      return {
+        x: cx,
+        y: cy,
+        vx: Math.cos(angle) * speed,
+        vy: Math.sin(angle) * speed,
+        r: 2 + Math.random() * 4.5,
+        alpha: 1,
+        color: `hsl(${Math.random() * 360}, 95%, 62%)`
+      };
+    });
+
+    function animate() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      let alive = 0;
+
+      for (const p of particles) {
+        if (p.alpha <= 0.01) continue;
+        alive++;
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vx *= 0.985;
+        p.vy *= 0.985;
+        p.alpha -= 0.01;
+
+        ctx.globalAlpha = Math.max(0, p.alpha);
+        ctx.fillStyle = p.color;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      if (alive > 0) requestAnimationFrame(animate);
+    }
+    requestAnimationFrame(animate);
+
+    function closeView() {
+      window.close();
+      // Nếu trình duyệt chặn window.close() (tab mở tay), ẩn nội dung cho gọn
+      document.body.innerHTML = "<div style='color:#94a3b8;display:flex;height:100vh;align-items:center;justify-content:center;font-family:system-ui'>Đã đóng hiệu ứng. Bạn có thể đóng tab này.</div>";
+    }
+
+    document.getElementById("closeBtn").addEventListener("click", closeView);
+    document.body.addEventListener("click", (e) => {
+      if (e.target === document.body) closeView();
+    });
+  </script>
+</body>
+</html>
