@@ -429,29 +429,36 @@
     window.addEventListener('resize', initSnow);
     initSnow();
     drawSnow();
-    const giftBtn = document.getElementById('giftBtn');
-    const giftModal = document.getElementById('giftModal');
-    const giftReward = document.getElementById('giftReward');
-    const giftClose = document.getElementById('giftClose');
+    (() => {
+      const giftBtn = document.getElementById('giftBtn');
+      const giftModal = document.getElementById('giftModal');
+      const giftReward = document.getElementById('giftReward');
+      const giftClose = document.getElementById('giftClose');
+      if (!giftBtn || !giftModal || !giftReward || !giftClose) return;
 
-    const gifts = [
-      '☕ Một ly cà phê ấm áp cho ca làm việc đầu năm!',
-      '🍀 Lá bùa may mắn: Làm đâu thắng đó, bug tự biến mất!',
-      '⚡ Đặc quyền +100% năng lượng: Không rớt mạng, không kẹt VPN!',
-      '✨ Lời chúc đặc biệt: Chúc bạn và gia đình một năm mới rực rỡ!'
-    ];
+      const gifts = [
+        '☕ Một ly cà phê ấm áp cho ca làm việc đầu năm!',
+        '🍀 Lá bùa may mắn: Làm đâu thắng đó, bug tự biến mất!',
+        '⚡ Đặc quyền +100% năng lượng: Không rớt mạng, không kẹt VPN!',
+        '✨ Lời chúc đặc biệt: Chúc bạn và gia đình một năm mới rực rỡ!'
+      ];
 
-    giftBtn.addEventListener('click', () => {
-      const recipient = rawName ? rawName : 'bạn';
-      const picked = gifts[Math.floor(Math.random() * gifts.length)];
-      giftReward.innerHTML = `Gửi <strong>${recipient}</strong>:<br>${picked}`;
-      giftModal.classList.add('open');
-    });
+      const openGift = () => {
+        const params = new URLSearchParams(window.location.search);
+        const recipient = (params.get('name') || '').trim() || 'bạn';
+        const picked = gifts[Math.floor(Math.random() * gifts.length)];
+        giftReward.innerHTML = `Gửi <strong>${recipient}</strong>:<br>${picked}`;
+        giftModal.classList.add('open');
+      };
 
-    giftClose.addEventListener('click', () => giftModal.classList.remove('open'));
-    giftModal.addEventListener('click', (e) => {
-      if (e.target === giftModal) giftModal.classList.remove('open');
-    });
+      const closeGift = () => giftModal.classList.remove('open');
+
+      giftBtn.addEventListener('click', openGift);
+      giftClose.addEventListener('click', closeGift);
+      giftModal.addEventListener('click', (e) => {
+        if (e.target === giftModal) closeGift();
+      });
+    })();
   </script>
 </body>
 </html>
