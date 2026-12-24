@@ -3,185 +3,262 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Surprise FX</title>
+  <title>Giáng Sinh An Lành - XingR</title>
   <style>
-    * { box-sizing: border-box; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
     html, body {
-      margin: 0;
       width: 100%;
       height: 100%;
       overflow: hidden;
-      background: radial-gradient(circle at center, #1e293b 0%, #070b12 100%);
+      background: radial-gradient(circle at center bottom, #163a2e 0%, #091d17 45%, #040c0a 100%);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-family: system-ui, -apple-system, sans-serif;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      color: #fff;
     }
 
-    canvas {
+    /* Canvas tuyết rơi */
+    canvas#snow {
       position: fixed;
       inset: 0;
       z-index: 1;
       pointer-events: none;
     }
 
-    .stage {
+    .container {
       position: relative;
       z-index: 2;
-      max-width: 90vw;
-      max-height: 90vh;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 12px;
+      text-align: center;
+      padding: 24px;
+      max-width: 560px;
+      animation: fadeIn 1.2s ease-out forwards;
     }
 
-    .burst-img {
-      max-width: 88vw;
-      max-height: 82vh;
-      border-radius: 16px;
-      transform: scale(0.08);
-      opacity: 0;
-      transition: transform 0.65s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.4s ease;
-      box-shadow: 0 0 80px rgba(255, 255, 255, 0.28);
-      background: #0f172a;
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px) scale(0.96); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
     }
 
-    .burst-img.show {
-      transform: scale(1);
-      opacity: 1;
+    /* Cây thông Noel */
+    .tree-wrap {
+      position: relative;
+      width: 200px;
+      height: 220px;
+      margin-bottom: 18px;
+      filter: drop-shadow(0 0 22px rgba(46, 204, 113, 0.35));
     }
 
-    .hint {
-      color: rgba(255, 255, 255, 0.75);
+    .star {
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 36px;
+      color: #ffd700;
+      text-shadow: 0 0 18px #ffd700, 0 0 32px #ffae00;
+      animation: twinkleStar 1.6s infinite alternate ease-in-out;
+      z-index: 5;
+    }
+
+    @keyframes twinkleStar {
+      from { transform: translateX(-50%) scale(0.92); opacity: 0.85; }
+      to { transform: translateX(-50%) scale(1.12); opacity: 1; }
+    }
+
+    .tier {
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 0;
+      height: 0;
+      border-left: solid transparent;
+      border-right: solid transparent;
+      border-bottom: solid #1b7a43;
+      border-radius: 6px;
+    }
+    .t1 { top: 34px; border-left-width: 46px; border-right-width: 46px; border-bottom-width: 56px; border-bottom-color: #27a85d; z-index: 4; }
+    .t2 { top: 72px; border-left-width: 68px; border-right-width: 68px; border-bottom-width: 72px; border-bottom-color: #1f8a4c; z-index: 3; }
+    .t3 { top: 118px; border-left-width: 88px; border-right-width: 88px; border-bottom-width: 80px; border-bottom-color: #166b3a; z-index: 2; }
+
+    .trunk {
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 30px;
+      height: 30px;
+      background: linear-gradient(90deg, #5c3a21, #8b5a2b, #4a2e19);
+      border-radius: 4px;
+      z-index: 1;
+    }
+
+    /* Đèn trang trí nhấp nháy */
+    .light {
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      z-index: 6;
+      animation: blink 1.4s infinite alternate ease-in-out;
+    }
+    @keyframes blink {
+      0% { opacity: 0.35; transform: scale(0.8); }
+      100% { opacity: 1; transform: scale(1.2); }
+    }
+    .l1 { top: 68px; left: 82px; background: #ff4d4d; box-shadow: 0 0 10px #ff4d4d; animation-delay: 0.1s; }
+    .l2 { top: 78px; left: 108px; background: #ffd700; box-shadow: 0 0 10px #ffd700; animation-delay: 0.5s; }
+    .l3 { top: 112px; left: 68px; background: #4dd2ff; box-shadow: 0 0 10px #4dd2ff; animation-delay: 0.3s; }
+    .l4 { top: 118px; left: 100px; background: #ff66cc; box-shadow: 0 0 10px #ff66cc; animation-delay: 0.7s; }
+    .l5 { top: 126px; left: 124px; background: #ff4d4d; box-shadow: 0 0 10px #ff4d4d; animation-delay: 0.2s; }
+    .l6 { top: 158px; left: 54px; background: #ffd700; box-shadow: 0 0 10px #ffd700; animation-delay: 0.6s; }
+    .l7 { top: 168px; left: 88px; background: #4dd2ff; box-shadow: 0 0 10px #4dd2ff; animation-delay: 0.4s; }
+    .l8 { top: 162px; left: 118px; background: #ff9933; box-shadow: 0 0 10px #ff9933; animation-delay: 0.8s; }
+    .l9 { top: 176px; left: 140px; background: #ff4d4d; box-shadow: 0 0 10px #ff4d4d; animation-delay: 0.2s; }
+
+    /* Hộp lời chúc */
+    .card {
+      background: rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 215, 0, 0.28);
+      border-radius: 18px;
+      padding: 20px 24px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.4);
+    }
+
+    h1 {
+      font-size: clamp(22px, 4.5vw, 30px);
+      color: #ffd700;
+      text-shadow: 0 0 14px rgba(255, 215, 0, 0.45);
+      margin-bottom: 10px;
+      letter-spacing: 0.5px;
+    }
+
+    .wish {
+      font-size: clamp(14px, 2.5vw, 16px);
+      line-height: 1.65;
+      color: #f1f5f9;
+      margin-bottom: 14px;
+    }
+
+    .signature {
       font-size: 13px;
-      user-select: none;
+      color: #a7f3d0;
+      font-weight: 600;
+      letter-spacing: 0.3px;
     }
 
     .close-btn {
       position: fixed;
       top: 16px;
-      right: 18px;
-      z-index: 3;
-      width: 40px;
-      height: 40px;
-      border: 0;
-      border-radius: 999px;
-      background: rgba(15, 23, 42, 0.75);
+      right: 16px;
+      z-index: 10;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid rgba(255,255,255,0.25);
+      background: rgba(0,0,0,0.45);
       color: #fff;
-      font-size: 22px;
+      font-size: 20px;
       cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.2s;
     }
-
-    .close-btn:hover {
-      background: rgba(255, 255, 255, 0.2);
-    }
+    .close-btn:hover { background: rgba(255, 77, 77, 0.75); }
   </style>
 </head>
 <body>
   <button class="close-btn" id="closeBtn" title="Đóng">×</button>
-  <canvas id="fx"></canvas>
+  <canvas id="snow"></canvas>
 
-  <div class="stage">
-    <img id="gif" class="burst-img" alt="Animated surprise" />
-    <div class="hint" id="hint">Nhấn ra nền trống hoặc nút × để đóng</div>
-  </div>
+  <main class="container">
+    <div class="tree-wrap" aria-label="Cây thông Noel">
+      <div class="star">★</div>
+      <div class="tier t1"></div>
+      <div class="tier t2"></div>
+      <div class="tier t3"></div>
+      <div class="trunk"></div>
+      <span class="light l1"></span>
+      <span class="light l2"></span>
+      <span class="light l3"></span>
+      <span class="light l4"></span>
+      <span class="light l5"></span>
+      <span class="light l6"></span>
+      <span class="light l7"></span>
+      <span class="light l8"></span>
+      <span class="light l9"></span>
+    </div>
+
+    <div class="card">
+      <h1>🎄 Merry Christmas 2026!</h1>
+      <p class="wish" id="wishText">
+        XingR Chúc bạn một mùa Giáng Sinh an lành, ấm áp bên gia đình và những người thương yêu.
+        Mong rằng năm mới sẽ mang đến thật nhiều sức khỏe, niềm vui và thành công rực rỡ trong công việc lẫn cuộc sống!
+      </p>
+      <div class="signature">— Thân gửi từ XingR Technologies VN ✨</div>
+    </div>
+  </main>
 
   <script>
-    const FALLBACK_GIFS = [
-      "https://media.giphy.com/media/26tOZ42Mg6pbTUPHW/giphy.gif",
-      "https://media.giphy.com/media/l0MYt5jPR6QX5pnqM/giphy.gif"
-    ];
-
-    function getSafeImageUrl() {
-      const params = new URLSearchParams(window.location.search);
-      const raw = params.get("img");
-      if (!raw) {
-        return FALLBACK_GIFS[Math.floor(Math.random() * FALLBACK_GIFS.length)];
-      }
-      try {
-        const parsed = new URL(raw);
-        if (parsed.protocol === "https:" || parsed.protocol === "http:") {
-          return parsed.href;
-        }
-      } catch (_) {}
-      return FALLBACK_GIFS[0];
-    }
-
-    const img = document.getElementById("gif");
-    const hint = document.getElementById("hint");
-    img.src = getSafeImageUrl();
-
-    img.addEventListener("load", () => {
-      requestAnimationFrame(() => img.classList.add("show"));
-    });
-
-    img.addEventListener("error", () => {
-      hint.textContent = "Không tải được ảnh GIF (kiểm tra link HTTPS hoặc CORS/proxy).";
-      img.classList.add("show");
-    });
-
-    // Hiệu ứng hạt tỏa từ tâm ra màn hình
-    const canvas = document.getElementById("fx");
-    const ctx = canvas.getContext("2d");
-
-    function resize() {
-      canvas.width = window.innerWidth;
-      canvas.height = window.innerHeight;
-    }
-    resize();
-    window.addEventListener("resize", resize);
-
-    const cx = canvas.width / 2;
-    const cy = canvas.height / 2;
-    const particles = Array.from({ length: 160 }, (_, i) => {
-      const angle = (Math.PI * 2 * i) / 160 + (Math.random() - 0.5) * 0.15;
-      const speed = 3.5 + Math.random() * 10;
-      return {
-        x: cx,
-        y: cy,
-        vx: Math.cos(angle) * speed,
-        vy: Math.sin(angle) * speed,
-        r: 2 + Math.random() * 4.5,
-        alpha: 1,
-        color: `hsl(${Math.random() * 360}, 95%, 62%)`
-      };
-    });
-
-    function animate() {
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-      let alive = 0;
-
-      for (const p of particles) {
-        if (p.alpha <= 0.01) continue;
-        alive++;
-        p.x += p.vx;
-        p.y += p.vy;
-        p.vx *= 0.985;
-        p.vy *= 0.985;
-        p.alpha -= 0.01;
-
-        ctx.globalAlpha = Math.max(0, p.alpha);
-        ctx.fillStyle = p.color;
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-        ctx.fill();
-      }
-
-      if (alive > 0) requestAnimationFrame(animate);
-    }
-    requestAnimationFrame(animate);
-
-    function closeView() {
+    // Nút đóng
+    document.getElementById('closeBtn').addEventListener('click', () => {
       window.close();
-      // Nếu trình duyệt chặn window.close() (tab mở tay), ẩn nội dung cho gọn
-      document.body.innerHTML = "<div style='color:#94a3b8;display:flex;height:100vh;align-items:center;justify-content:center;font-family:system-ui'>Đã đóng hiệu ứng. Bạn có thể đóng tab này.</div>";
+      document.body.innerHTML = '';
+    });
+
+    // Cho phép tùy chỉnh tên người nhận qua ?name=Tên (tùy chọn)
+    const params = new URLSearchParams(window.location.search);
+    const name = params.get('name');
+    if (name) {
+      document.getElementById('wishText').innerHTML =
+        `Chúc <strong>${name.replace(/[<>&"']/g, '')}</strong> một mùa Giáng Sinh an lành, ấm áp bên gia đình và những người thương yêu.<br/>Mong rằng mọi nỗ lực của bạn đều sẽ gặt hái thật nhiều sức khỏe, niềm vui và thành công rực rỡ!`;
     }
 
-    document.getElementById("closeBtn").addEventListener("click", closeView);
-    document.body.addEventListener("click", (e) => {
-      if (e.target === document.body) closeView();
-    });
+    // Hiệu ứng tuyết rơi mượt bằng Canvas
+    const canvas = document.getElementById('snow');
+    const ctx = canvas.getContext('2d');
+    let w, h, flakes;
+
+    function initSnow() {
+      w = canvas.width = window.innerWidth;
+      h = canvas.height = window.innerHeight;
+      const count = Math.min(120, Math.floor((w * h) / 9000));
+      flakes = Array.from({ length: count }, () => ({
+        x: Math.random() * w,
+        y: Math.random() * h,
+        r: Math.random() * 3 + 1.2,
+        vy: Math.random() * 1.2 + 0.5,
+        vx: (Math.random() - 0.5) * 0.6,
+        alpha: Math.random() * 0.6 + 0.35
+      }));
+    }
+
+    function drawSnow() {
+      ctx.clearRect(0, 0, w, h);
+      for (const f of flakes) {
+        ctx.beginPath();
+        ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(255, 255, 255, ${f.alpha})`;
+        ctx.fill();
+
+        f.y += f.vy;
+        f.x += f.vx + Math.sin(f.y * 0.01) * 0.3;
+        if (f.y > h + 5) { f.y = -5; f.x = Math.random() * w; }
+        if (f.x > w + 5) f.x = -5;
+        if (f.x < -5) f.x = w + 5;
+      }
+      requestAnimationFrame(drawSnow);
+    }
+
+    window.addEventListener('resize', initSnow);
+    initSnow();
+    drawSnow();
   </script>
 </body>
 </html>
