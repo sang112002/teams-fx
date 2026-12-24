@@ -190,6 +190,82 @@
       color: rgba(255, 255, 255, 0.72);
       min-height: 16px;
     }
+    .gift-btn {
+      position: fixed;
+      right: clamp(14px, 3vw, 28px);
+      bottom: clamp(14px, 3vh, 28px);
+      z-index: 5;
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 215, 0, 0.55);
+      background: radial-gradient(circle at 30% 30%, #ff5c77, #9e192f);
+      color: #fff;
+      font-size: 26px;
+      cursor: pointer;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45), 0 0 16px rgba(255, 215, 0, 0.35);
+      display: grid;
+      place-items: center;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .gift-btn:hover {
+      transform: translateY(-3px) scale(1.06);
+      box-shadow: 0 14px 28px rgba(0, 0, 0, 0.55), 0 0 24px rgba(255, 215, 0, 0.6);
+    }
+
+    .gift-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 20;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      background: rgba(0, 0, 0, 0.65);
+      backdrop-filter: blur(6px);
+    }
+
+    .gift-modal.open {
+      display: flex;
+    }
+
+    .gift-box {
+      width: min(440px, 92vw);
+      background: #102a24;
+      border: 1px solid rgba(255, 215, 0, 0.45);
+      border-radius: 18px;
+      padding: 24px 22px;
+      text-align: center;
+      color: #f4f7f5;
+      box-shadow: 0 18px 48px rgba(0, 0, 0, 0.65);
+      animation: fadeIn 0.25s ease-out;
+    }
+
+    .gift-box h2 {
+      color: #ffd700;
+      margin-bottom: 10px;
+      font-size: clamp(20px, 4vw, 26px);
+    }
+
+    .gift-reward {
+      margin: 14px 0 18px;
+      padding: 14px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.08);
+      font-size: clamp(15px, 3vw, 18px);
+      line-height: 1.55;
+    }
+
+    .gift-close {
+      padding: 8px 18px;
+      border-radius: 999px;
+      border: none;
+      background: #ffd700;
+      color: #102a24;
+      font-weight: 700;
+      cursor: pointer;
+    }
   </style>
 </head>
 <body>
@@ -221,6 +297,15 @@
     </div>
   </main>
 <img class="santa-photo" src="./santa.png" alt="Ông già Noel" />
+  <button class="gift-btn" id="giftBtn" type="button" title="Mở hộp quà Giáng Sinh" aria-label="Mở hộp quà Giáng Sinh">🎁</button>
+
+  <div class="gift-modal" id="giftModal" role="dialog" aria-modal="true" aria-labelledby="giftTitle">
+    <div class="gift-box">
+      <h2 id="giftTitle">🎉 Quà Giáng Sinh bí mật!</h2>
+      <div class="gift-reward" id="giftReward">Đang mở quà...</div>
+      <button class="gift-close" id="giftClose" type="button">Nhận quà &amp; Đóng</button>
+    </div>
+  </div>
   <script>
     // 1. Phủ thêm các điểm đèn hồng tím + tia sáng lấp lánh bám theo dây đèn trên ảnh tree.png
     const sparklesOverlay = document.getElementById('sparklesOverlay');
@@ -344,6 +429,29 @@
     window.addEventListener('resize', initSnow);
     initSnow();
     drawSnow();
+    const giftBtn = document.getElementById('giftBtn');
+    const giftModal = document.getElementById('giftModal');
+    const giftReward = document.getElementById('giftReward');
+    const giftClose = document.getElementById('giftClose');
+
+    const gifts = [
+      '☕ Một ly cà phê ấm áp cho ca làm việc đầu năm!',
+      '🍀 Lá bùa may mắn: Làm đâu thắng đó, bug tự biến mất!',
+      '⚡ Đặc quyền +100% năng lượng: Không rớt mạng, không kẹt VPN!',
+      '✨ Lời chúc đặc biệt: Chúc bạn và gia đình một năm mới rực rỡ!'
+    ];
+
+    giftBtn.addEventListener('click', () => {
+      const recipient = rawName ? rawName : 'bạn';
+      const picked = gifts[Math.floor(Math.random() * gifts.length)];
+      giftReward.innerHTML = `Gửi <strong>${recipient}</strong>:<br>${picked}`;
+      giftModal.classList.add('open');
+    });
+
+    giftClose.addEventListener('click', () => giftModal.classList.remove('open'));
+    giftModal.addEventListener('click', (e) => {
+      if (e.target === giftModal) giftModal.classList.remove('open');
+    });
   </script>
 </body>
 </html>
