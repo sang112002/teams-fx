@@ -442,6 +442,73 @@
         margin-top: 8px;
       }
     }
+    .gift-fx-overlay {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: rgba(10, 6, 8, 0.55);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 999;
+  transition: opacity 0.25s ease;
+}
+
+.gift-fx-overlay.is-active {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.gift-fx-stage {
+  position: relative;
+  width: min(360px, 88vw);
+  aspect-ratio: 1 / 1;
+  display: grid;
+  place-items: center;
+}
+
+.gift-fx-tube,
+.gift-fx-burst {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  mix-blend-mode: screen;
+}
+
+.gift-fx-tube {
+  transform: scale(0.86) translateY(14px);
+  opacity: 0;
+}
+
+.gift-fx-burst {
+  transform: scale(0.45);
+  opacity: 0;
+}
+
+.gift-fx-overlay.is-opening .gift-fx-tube {
+  animation: tubeShakePop 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.gift-fx-overlay.is-opening .gift-fx-burst {
+  animation: burstSpread 1.05s cubic-bezier(0.16, 1, 0.3, 1) 0.28s forwards;
+}
+
+@keyframes tubeShakePop {
+  0%   { opacity: 0; transform: scale(0.82) translateY(18px) rotate(0deg); }
+  20%  { opacity: 1; transform: scale(1.03) translateY(0) rotate(-6deg); }
+  38%  { transform: scale(1.05) translateY(-6px) rotate(6deg); }
+  56%  { transform: scale(1.08) translateY(-14px) rotate(-4deg); }
+  80%  { opacity: 1; transform: scale(1.12) translateY(-22px) rotate(0deg); }
+  100% { opacity: 0; transform: scale(1.22) translateY(-34px) rotate(0deg); }
+}
+
+@keyframes burstSpread {
+  0%   { opacity: 0; transform: scale(0.45); }
+  30%  { opacity: 1; transform: scale(1.08); }
+  100% { opacity: 0; transform: scale(1.42); }
+}
   </style>
 </head>
 <body>
@@ -456,7 +523,12 @@
   </div>
 
   <canvas id="snow"></canvas>
-
+<div id="giftFxOverlay" class="gift-fx-overlay" aria-hidden="true">
+  <div class="gift-fx-stage">
+    <img src="./qua.png" alt="" class="gift-fx-burst" />
+    <img src="./girl.png" alt="" class="gift-fx-tube" />
+  </div>
+</div>
   <main class="container">
     <div class="tree-stage">
       <div class="tree-shadow"></div>
@@ -532,7 +604,10 @@
       musicBtn.textContent = isPlaying ? '❚❚' : '♪';
       audioHint.textContent = isPlaying ? '' : 'Chạm vào màn hình hoặc nút ♪ để bật nhạc Giáng Sinh';
     }
-
+    window.__bgmSync = function (playing) {
+      isPlaying = playing;
+      syncAudioUI();
+    };
     async function tryPlayMusic() {
       try {
         await bgm.play();
@@ -672,12 +747,44 @@
 '🎁 Quẻ Trời Ban: Bạn đã rút được quẻ may mắn. Phần thưởng là một năm hạnh phúc, còn tiền mặt xin!'
   ];
 
+  let isOpeningGift = false;
+
+  function playGiftSequence(onComplete) {
+    if (isOpeningGift) return;
+    const overlay = document.getElementById('giftFxOverlay');
+    if (!overlay) {
+      onComplete();
+      return;
+    }
+
+    isOpeningGift = true;
+    giftBtn.disabled = true;
+    overlay.classList.remove('is-opening');
+    overlay.classList.add('is-active');
+
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => {
+        overlay.classList.add('is-opening');
+      });
+    });
+
+    setTimeout(() => {
+      overlay.classList.remove('is-active', 'is-opening');
+      isOpeningGift = false;
+      giftBtn.disabled = false;
+      onComplete();
+    }, 1380);
+  }
+
   giftBtn.addEventListener('click', () => {
     const params = new URLSearchParams(window.location.search);
     const recipient = (params.get('name') || '').trim() || 'bạn';
     const picked = gifts[Math.floor(Math.random() * gifts.length)];
-    giftReward.innerHTML = `Gửi <strong>${recipient}</strong>:<br>${picked}`;
-    giftModal.classList.add('open');
+
+    playGiftSequence(() => {
+      giftReward.innerHTML = `Gửi <strong>${recipient}</strong>:<br>${picked}`;
+      giftModal.classList.add('open');
+    });
   });
 
   giftClose.addEventListener('click', () => giftModal.classList.remove('open'));
@@ -703,11 +810,13 @@
 
       bgm.play().then(() => {
         unlocked = true;
-        if (musicBtn) musicBtn.textContent = '♪';
+        if (typeof window.__bgmSync === 'function') {
+          window.__bgmSync(true);
+        } else if (musicBtn) {
+          musicBtn.textContent = '♪';
+        }
         removeListeners();
-      }).catch(() => {
-        // Chưa phát được thì giữ listener để lần chạm kế tiếp thử lại
-      });
+      }).catch(() => {});
     }
 
     const events = ['pointerdown', 'touchstart', 'click', 'keydown'];
