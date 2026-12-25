@@ -445,7 +445,7 @@
   </style>
 </head>
 <body>
-  <audio id="bgm" src="./xmas.mp4" autoplay loop preload="auto"></audio>
+  <audio id="bgm" src="./xmas.mp4" loop preload="auto" playsinline></audio>
 
   <div class="top-controls">
     <button class="icon-btn" id="musicBtn" title="Bật/Tắt nhạc">♪</button>
@@ -654,6 +654,44 @@
     if (e.target === giftModal) giftModal.classList.remove('open');
   });
 })();
+  </script>
+  <script>
+    (function () {
+      const bgm = document.getElementById('bgm');
+      const musicBtn = document.getElementById('musicBtn');
+      if (!bgm) return;
+
+      let unlocked = false;
+
+      function tryPlay() {
+        bgm.play().then(() => {
+          unlocked = true;
+          if (musicBtn) musicBtn.textContent = '♪';
+        }).catch(() => {
+          // Trình duyệt vẫn chặn nếu chưa có thao tác chạm trực tiếp
+        });
+      }
+
+      // Thử phát ngay khi tải trang (dành cho máy tính)
+      tryPlay();
+
+      // Mở khóa nhạc ở lần chạm / bấm đầu tiên trên điện thoại
+      const unlockEvents = ['touchstart', 'pointerdown', 'click'];
+      function onFirstInteract(e) {
+        if (unlocked) return;
+        // Bỏ qua nếu người dùng bấm thẳng vào nút tắt/bật nhạc để không bị xung đột
+        if (musicBtn && musicBtn.contains(e.target)) {
+          unlocked = true;
+          return;
+        }
+        tryPlay();
+        unlockEvents.forEach(evt => document.removeEventListener(evt, onFirstInteract));
+      }
+
+      unlockEvents.forEach(evt => {
+        document.addEventListener(evt, onFirstInteract, { passive: true });
+      });
+    })();
   </script>
 </body>
 </html>
