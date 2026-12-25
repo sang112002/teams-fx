@@ -488,11 +488,11 @@
 }
 
 .gift-fx-overlay.is-opening .gift-fx-tube {
-  animation: tubeShakePop 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation: tubeShakePop 1.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
 .gift-fx-overlay.is-opening .gift-fx-burst {
-  animation: burstSpread 1.05s cubic-bezier(0.16, 1, 0.3, 1) 0.28s forwards;
+  animation: burstSpread 1.65s cubic-bezier(0.16, 1, 0.3, 1) 0.28s forwards;
 }
 
 @keyframes tubeShakePop {
@@ -773,7 +773,7 @@
       isOpeningGift = false;
       giftBtn.disabled = false;
       onComplete();
-    }, 1380);
+    }, 2280);
   }
 
   giftBtn.addEventListener('click', () => {
