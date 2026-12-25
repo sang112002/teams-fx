@@ -191,22 +191,44 @@
       min-height: 16px;
     }
     .gift-btn {
-      position: fixed;
-      right: clamp(14px, 3vw, 28px);
-      bottom: clamp(14px, 3vh, 28px);
-      z-index: 5;
-      width: 56px;
-      height: 56px;
-      border-radius: 50%;
-      border: 1px solid rgba(255, 215, 0, 0.55);
-      background: radial-gradient(circle at 30% 30%, #ff5c77, #9e192f);
-      color: #fff;
-      font-size: 26px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin: 14px auto 0;
+      padding: 11px 22px;
+      min-width: 240px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 215, 0, 0.7);
+      background: linear-gradient(135deg, #c92a42, #7d1224);
+      color: #fff8dc;
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 0.2px;
       cursor: pointer;
-      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45), 0 0 16px rgba(255, 215, 0, 0.35);
-      display: grid;
-      place-items: center;
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      position: relative;
+      z-index: 6;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.42), 0 0 16px rgba(255, 215, 0, 0.25);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+    }
+
+    .gift-btn:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.08);
+      box-shadow: 0 14px 28px rgba(0, 0, 0, 0.52), 0 0 22px rgba(255, 215, 0, 0.45);
+    }
+
+    .gift-btn .gift-icon {
+      font-size: 20px;
+      line-height: 1;
+    }
+
+    @media (max-width: 600px) {
+      .gift-btn {
+        width: min(92vw, 320px);
+        padding: 11px 16px;
+        font-size: 14px;
+      }
     }
 
     .gift-btn:hover {
@@ -266,6 +288,54 @@
       font-weight: 700;
       cursor: pointer;
     }
+    .decor-img {
+      position: fixed;
+      pointer-events: none;
+      mix-blend-mode: screen;
+      opacity: 0.9;
+      z-index: 2;
+      user-select: none;
+    }
+
+    .decor-canh {
+      top: clamp(8px, 2.5vh, 24px);
+      left: clamp(8px, 2.5vw, 28px);
+      width: min(170px, 24vw);
+      filter: drop-shadow(0 8px 18px rgba(0, 0, 0, 0.45));
+    }
+
+    .decor-deer {
+      right: clamp(8px, 2.5vw, 32px);
+      bottom: clamp(8px, 2.5vh, 24px);
+      width: min(195px, 28vw);
+      filter: drop-shadow(0 10px 20px rgba(0, 0, 0, 0.5));
+    }
+
+    .decor-de {
+      left: 50%;
+      top: clamp(14px, 4vh, 42px);
+      transform: translateX(-50%);
+      width: min(640px, 92vw);
+      opacity: 0.72;
+      z-index: 1;
+    }
+
+    @media (max-width: 768px) {
+      .decor-canh {
+        width: min(115px, 26vw);
+        top: 56px;
+      }
+
+      .decor-deer {
+        width: min(125px, 28vw);
+      }
+
+      .decor-de {
+        width: min(420px, 96vw);
+        top: 110px;
+        opacity: 0.55;
+      }
+    }
   </style>
 </head>
 <body>
@@ -295,10 +365,17 @@
       <div class="signature">— Thân gửi từ XingR Technologies VN ✨</div>
       <div class="audio-hint" id="audioHint"></div>
     </div>
+    <div class="gift-cta-wrap" style="text-align: center;">
+    <button class="gift-btn" id="giftBtn" type="button" aria-label="Hãy nhấp vào đây để nhận quà">
+      <span class="gift-icon" aria-hidden="true">🎁</span>
+      <span>Hãy nhấp vào đây để nhận quà</span>
+    </button>
+  </div>
   </main>
 <img class="santa-photo" src="./santa.png" alt="Ông già Noel" />
-  <button class="gift-btn" id="giftBtn" type="button" title="Mở hộp quà Giáng Sinh" aria-label="Mở hộp quà Giáng Sinh">🎁</button>
-
+<img class="decor-img decor-canh" src="./canh.png" alt="" aria-hidden="true" />
+  <img class="decor-img decor-deer" src="./anh.png" alt="" aria-hidden="true" />
+  <img class="decor-img decor-de" src="./de.png" alt="" aria-hidden="true" /> 
   <div class="gift-modal" id="giftModal" role="dialog" aria-modal="true" aria-labelledby="giftTitle">
     <div class="gift-box">
       <h2 id="giftTitle">🎉 Quà Giáng Sinh bí mật!</h2>
@@ -437,10 +514,23 @@
   if (!giftBtn || !giftModal || !giftReward || !giftClose) return;
 
   const gifts = [
-    '☕ Một ly cà phê ấm áp cho ca làm việc đầu năm!',
-    '🍀 Lá bùa may mắn: Làm đâu thắng đó!',
-    '⚡ Đặc quyền +100% năng lượng: Không rớt mạng, không kẹt VPN!',
-    '✨ Lời chúc đặc biệt: Chúc bạn và gia đình một năm mới rực rỡ!'
+    '💸 Chúc bạn tiền nhiều như lá, tiêu mãi không hết, đếm mãi không xong!',
+'🐷 Năm mới không cần giảm cân, chỉ cần tài khoản tăng cân!',
+'🚀 Chúc bạn lương tăng phi mã, giá cả đứng im!',
+'💎 Mong bạn sớm giàu đến mức đi làm chỉ vì đam mê!',
+'💰 Chúc bạn tiền vào như nước, tiền ra nhỏ giọt!',
+'🛍️ Năm mới chúc bạn không cần nhìn giá khi mua hàng, chỉ cần nhìn xem có thích không!',
+'🎰 Chúc bạn trúng số, nhưng nhớ đừng quên đồng nghiệp nhé!',
+'🤑 Chúc bạn một ngày đẹp trời bỗng phát hiện mình giàu!',
+'🎉 Chúc mừng! Bạn đã trúng giải... một lời chúc cực kỳ có tâm!',
+'🏰 Đừng buồn vì hộp quà nhỏ, biết đâu năm sau bạn nhận được biệt thự!',
+'⚠️ Cảnh báo: Người đọc được lời chúc này có nguy cơ gặp may mắn liên tục!',
+'📸 Chúc bạn đẹp bất chấp camera thường, giàu bất chấp ngày cuối tháng!',
+'🍔 Mong bạn ăn không béo, ngủ không muộn, làm không mệt!',
+'💃 Chúc bạn năm mới bớt nghèo, bớt stress, nhưng tuyệt đối không bớt đẹp!',
+'🚗 Nếu hôm nay chưa gặp may, đừng lo, vận may đang kẹt xe!',
+'💘 Chúc bạn tình duyên thuận lợi, tiền bạc dư dả, cân nặng tùy duyên!',
+'🍀 Chúc bạn năm mới có tất cả, trừ áp lực và nợ nần!'
   ];
 
   giftBtn.addEventListener('click', () => {
