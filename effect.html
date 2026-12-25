@@ -641,7 +641,35 @@
 '💃 Chúc bạn năm mới bớt nghèo, bớt stress, nhưng tuyệt đối không bớt đẹp!',
 '🚗 Nếu hôm nay chưa gặp may, đừng lo, vận may đang kẹt xe!',
 '💘 Chúc bạn tình duyên thuận lợi, tiền bạc dư dả, cân nặng tùy duyên!',
-'🍀 Chúc bạn năm mới có tất cả, trừ áp lực và nợ nần!'
+'🍀 Chúc bạn năm mới có tất cả, trừ áp lực và nợ nần!',
+'🪙 Quẻ Đại Phát: Tiền tài rộng mở, lộc đến quanh năm. Ví tiền ngày một dày thêm, tiêu hoài chẳng hết, đếm hoài chẳng xong!',
+'💰 Quẻ Thần Tài: Đầu năm đón lộc, cuối năm đếm tiền. Đi đâu cũng gặp quý nhân, làm gì cũng thấy tiền về!',
+'🤑 Quẻ Phú Quý: Số trời đã định, năm nay phải giàu. Tiền vào như nước, tiền ra nhỏ giọt!',
+'💎 Quẻ Vàng Son: Quẻ này cực tốt, tài lộc hanh thông. Sáng mở mắt thấy niềm vui, tối mở ví thấy tiền đầy!',
+'🐷 Quẻ Tích Lộc: Năm nay không cần giảm cân, chỉ cần tài khoản tăng cân!',
+'🎰 Quẻ Trúng Lộc: Vận may đang đến, tài lộc đang chờ. Biết đâu một sáng thức dậy, bạn bỗng thành đại gia!',
+'💘 Quẻ Đào Hoa: Đào hoa nở rộ, tình duyên thắm hồng. Người độc thân sớm có đôi, người có đôi càng thêm hạnh phúc!',
+'❤️ Quẻ Nhân Duyên: Duyên lành gõ cửa, hạnh phúc ghé thăm. Người thương chưa tới thì tiền thưởng tới trước!',
+'🌹 Quẻ Hỷ Sự: Năm mới hỷ sự đầy nhà, tình yêu viên mãn, tiền tài nở hoa!',
+'🥰 Quẻ Tình Đẹp: Tình duyên như ý, nhan sắc lên hương. Ra đường người ngắm, về nhà người thương!',
+'💍 Quẻ Thiên Duyên: Duyên trời đã định, chẳng cần kiếm tìm. Cứ vui cứ sống, người thương tự đến!',
+'🏆 Quẻ Công Thành: Công danh rộng mở, sự nghiệp thăng hoa. Sếp khen hết lời, thưởng về đầy túi!',
+'📈 Quẻ Thăng Quan: Quẻ báo tin vui, chức cao đang đợi. Lương tăng đều đặn, áp lực giảm dần!',
+'🌟 Quẻ Quý Nhân: Ra đường gặp quý nhân, đi làm gặp sếp tốt. Công việc thuận buồm, tiền thưởng thuận gió!',
+'💼 Quẻ Thuận Lợi: Việc khó hóa dễ, deadline hóa mây. Sáng làm thong thả, chiều về đúng giờ!',
+'🎯 Quẻ Đại Thành: Mưu sự tất thành, vạn điều như ý. KPI tự đạt, tiền thưởng tự về!',
+'🍀 Quẻ Đại Cát: Trời ban phúc lộc, đất tặng bình an. Một năm thuận lợi, vạn sự hanh thông!',
+'🌈 Quẻ Cát Tường: Mây lành che chở, vận tốt theo chân. Đi đâu cũng thuận, làm gì cũng may!',
+'🧧 Quẻ Phúc Lộc: Phúc đến đầy nhà, lộc vào đầy túi. Sức khỏe dồi dào, niềm vui bất tận!',
+'☀️ Quẻ Bình An: Sáng đón bình minh, tối về an giấc. Cuộc sống an nhiên, chẳng lo phiền muộn!',
+'✨ Quẻ Như Ý: Cầu tài được tài, cầu duyên được duyên. Cầu gì cũng được, trừ cầu không đi làm!',
+'🤣 Quẻ Thiên Phú: Trời sinh bạn đẹp, lại còn thông minh. Chỉ thiếu chút tiền, năm nay sẽ đủ!',
+'🤑 Quẻ Phát Tài: Quẻ báo năm nay tiền về như thác. Nhưng nhớ giữ chặt, kẻo Shopee cuốn trôi!',
+'🐢 Quẻ Chờ Lộc: Tài lộc đang tới, đừng quá nôn nao. Thần tài hơi chậm, chắc đang kẹt xe!',
+'🍗 Quẻ Ăn Ngon: Ăn nhiều không béo, ngủ muộn không già. Đi làm không mệt, cuối tháng có quà!',
+'💸 Quẻ Tiền Bay: Năm nay tiền bạc hanh thông. Tiền vào cửa trước, đừng để Shopee đón ở cửa sau!',
+'🤭 Quẻ Đổi Đời: Quẻ này báo hiệu một năm giàu có. Nếu chưa thấy giàu, xin vui lòng đợi quẻ năm sau!',
+'🎁 Quẻ Trời Ban: Bạn đã rút được quẻ may mắn. Phần thưởng là một năm hạnh phúc, còn tiền mặt xin!'
   ];
 
   giftBtn.addEventListener('click', () => {
@@ -666,32 +694,38 @@
 
     let unlocked = false;
 
-    function tryPlay() {
+    function unlockAndPlay() {
+      if (unlocked) return;
+
       if (bgm.readyState === 0) {
         bgm.load();
       }
+
       bgm.play().then(() => {
         unlocked = true;
         if (musicBtn) musicBtn.textContent = '♪';
-      }).catch(() => {});
+        removeListeners();
+      }).catch(() => {
+        // Chưa phát được thì giữ listener để lần chạm kế tiếp thử lại
+      });
     }
 
-    tryPlay();
+    const events = ['pointerdown', 'touchstart', 'click', 'keydown'];
 
-    const unlockEvents = ['touchstart', 'pointerdown', 'click'];
-    function onFirstInteract(e) {
-      if (unlocked) return;
-      if (musicBtn && musicBtn.contains(e.target)) {
-        unlocked = true;
-        return;
-      }
-      tryPlay();
-      unlockEvents.forEach(evt => document.removeEventListener(evt, onFirstInteract));
+    function removeListeners() {
+      events.forEach(evt => {
+        document.removeEventListener(evt, unlockAndPlay, true);
+        window.removeEventListener(evt, unlockAndPlay, true);
+      });
     }
 
-    unlockEvents.forEach(evt => {
-      document.addEventListener(evt, onFirstInteract, { passive: true });
+    // Dùng capture phase (true) để chạm vào vùng nào cũng bắt được sớm
+    events.forEach(evt => {
+      document.addEventListener(evt, unlockAndPlay, { capture: true, passive: true });
     });
+
+    // Vẫn thử phát ngay nếu trình duyệt cho phép
+    unlockAndPlay();
   })();
 </script>
 </body>
