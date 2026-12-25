@@ -372,6 +372,34 @@
       width: min(860px, 92vw);
       margin: 0 auto;
     }
+    @media (max-width: 768px) {
+      .tree-stage {
+        width: min(560px, 95vw);
+        max-height: 36vh;
+      }
+    }
+    .merry-fixed-bg {
+      position: fixed;
+      left: 50%;
+      top: 28%;
+      transform: translate(-50%, -50%);
+      width: min(720px, 88vw);
+      height: auto;
+      object-fit: contain;
+      mix-blend-mode: screen;
+      opacity: 0.4;
+      pointer-events: none;
+      user-select: none;
+      z-index: 0;
+    }
+
+    @media (max-width: 768px) {
+      .merry-fixed-bg {
+        top: 24%;
+        width: min(440px, 94vw);
+        opacity: 0.32;
+      }
+    }
   </style>
 </head>
 <body>
@@ -413,6 +441,7 @@
 <img class="decor-img decor-canh" src="./canh.png" alt="" aria-hidden="true" />
   <img class="decor-img decor-deer" src="./anh.png" alt="" aria-hidden="true" />
   <img class="decor-img decor-de" src="./de.png" alt="" aria-hidden="true" /> 
+  <img class="merry-fixed-bg" src="./merry.png" alt="" aria-hidden="true" />
   <div class="gift-modal" id="giftModal" role="dialog" aria-modal="true" aria-labelledby="giftTitle">
     <div class="gift-box">
       <h2 id="giftTitle">🎉 Quà Giáng Sinh bí mật!</h2>
