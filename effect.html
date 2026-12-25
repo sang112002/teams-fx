@@ -380,14 +380,14 @@
     }
     .merry-fixed-bg {
       position: fixed;
-      left: 50%;
-      top: 28%;
-      transform: translate(-50%, -50%);
-      width: min(720px, 88vw);
+      left: clamp(84px, 14vw, 190px);
+      top: clamp(135px, 24vh, 230px);
+      transform: none;
+      width: min(360px, 34vw);
       height: auto;
       object-fit: contain;
       mix-blend-mode: screen;
-      opacity: 0.4;
+      opacity: 0.42;
       pointer-events: none;
       user-select: none;
       z-index: 0;
@@ -395,9 +395,10 @@
 
     @media (max-width: 768px) {
       .merry-fixed-bg {
-        top: 24%;
-        width: min(440px, 94vw);
-        opacity: 0.32;
+        left: 16px;
+        top: 120px;
+        width: min(210px, 42vw);
+        opacity: 0.34;
       }
     }
   </style>
